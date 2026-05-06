@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>منتجات المراعي - جميع الأصناف</title>
+</head>
+<body>
+
+    <table width="100%" cellpadding="10">
+        <tr>
+            <td width="15%"><img src="C:\Users\mo0d2\OneDrive\Project web Store\logoالمراعي.jpg" alt="Logo" width="100"></td>
+            <td align="center">
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\index.html">Home</a> 
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\product.html"><b>Products</b></a> 
+                <a href="cart.html">Cart (<span id="cart-count" style="color:red;">0</span>)</a>
+            </td>
+            <td width="15%" align="left">🔍  👤</td>
+        </tr>
+    </table>
+    <hr>
+
+    <h1 align="center">منتجاتنا الطازجة</h1>
+
+    <table width="90%" align="center" cellpadding="20" border="0">
+        <tr>
+            <td align="center" width="25%" style="border: 1px solid #eee;">
+                <img src="C:\Users\mo0d2\OneDrive\Project web Store\زبادي.jpg" width="150"><br>
+                <b>زبادي المراعي</b><br>
+                SAR 3.00<br><br>
+                <button onclick="addToCart('زبادي المراعي', 3)">إضافة للسلة</button>
+            </td>
+
+            <td align="center" width="25%" style="border: 1px solid #eee;">
+                <img src="C:\Users\mo0d2\OneDrive\Project web Store\الحليب.jpg" width="150"><br>
+                <b>حليب طازج 2 لتر</b><br>
+                SAR 12.00<br><br>
+                <button onclick="addToCart('حليب طازج 2 لتر', 12)">إضافة للسلة</button>
+            </td>
+
+            <td align="center" width="25%" style="border: 1px solid #eee;">
+                <img src="C:\Users\mo0d2\OneDrive\Project web Store\عصير برتقال (2).jpg" width="150"><br>
+                <b>عصير برتقال 1 لتر</b><br>
+                SAR 9.00<br><br>
+                <button onclick="addToCart('عصير برتقال 1 لتر', 9)">إضافة للسلة</button>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+        function addToCart(pName, pPrice) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+                cart.push({
+                name: pName,
+                price: pPrice,
+                qty: 1
+            });
+            localStorage.setItem('myCart', JSON.stringify(cart));
+
+            document.getElementById('cart-count').innerText = cart.length;
+
+            alert("تم إضافة " + pName + " إلى سلتك!");
+        }
+
+        window.onload = function() {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        };
+    </script>
+
+</body>
+</html>

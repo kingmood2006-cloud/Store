@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>متجر المراعي - تسوق الآن</title>
+</head>
+<body>
+
+    <table width="100%" cellpadding="10">
+        <tr>
+            <td width="15%"><img src="C:\Users\mo0d2\OneDrive\Project web Store\logoالمراعي.jpg" alt="Logo" width="100"></td>
+            <td align="center">
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\index.html">Home</a> 
+                <a href="#">Categories</a> 
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\Shop.html"><b>Shop</b></a> 
+                <a href="#">About Us</a> 
+                <a href="#">Contact Us</a>
+            </td>
+            <td width="15%" align="left">
+                🔍    👤 
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\myCart.html">🛒
+                     (<span id="cart-count">0</span>)</a>
+            </td>
+        </tr>
+    </table>
+    <hr>
+
+    <table width="90%" align="center">
+        <tr>
+            <td>
+                <p><small>Home / Shop</small></p>
+                <h1>Shop</h1>
+                <p>Browse our latest collections.</p>
+            </td>
+            <td align="left" valign="bottom">
+                Sort by: <select><option>Newest</option><option>Price: Low to High</option></select>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <table width="95%" align="center" border="0" cellpadding="10">
+        <tr>
+            <td width="20%" valign="top" style="border-left: 1px solid #eee;">
+                <b>Categories</b><br>
+                <input type="checkbox"> Yogurt<br>
+                <input type="checkbox"> Cheese<br>
+                <input type="checkbox"> Milk<br>
+                <input type="checkbox"> Juices<br>
+                <br>
+                <b>Price</b><br>
+                <input type="checkbox"> SAR 0 - 5<br>
+                <input type="checkbox"> SAR 5 - 10<br>
+                <input type="checkbox"> SAR 10 - 15<br>
+                <input type="checkbox"> SAR 15+<br>
+                <br>
+                <b>Flavor</b><br>
+                <input type="checkbox"> Plain<br>
+                <input type="checkbox"> Orange<br>
+            </td>
+
+            <td width="80%" valign="top">
+                <table width="100%" border="0" cellpadding="15">
+                    <tr>
+                        <td align="center" width="33%">
+                            <a href="photo_6044131330922057546_y.html">
+                                <img src="C:\Users\mo0d2\OneDrive\Project web Store\زبادي.jpg" width="150">
+                            </a><br>
+                            <b>زبادي</b><br>
+                            SAR 3<br>
+                            <button onclick="addToCart('زبادي', 3)">Add to Cart ></button>
+                        </td>
+                        <td align="center">
+                            <img src="C:\Users\mo0d2\OneDrive\Project web Store\photo_6044131330922057498_y.jpg" width="150"><br>
+                            <b>Creamy Taste 500g</b><br>
+                            SAR 11<br>
+                            <button onclick="addToCart('Creamy Taste 500g', 11)">Add to Cart ></button>
+                        </td>
+                        <td align="center">
+                            <img src="C:\Users\mo0d2\OneDrive\Project web Store\الحليب.jpg" width="150"><br>
+                            <b>Fresh Milk 2L</b><br>
+                            SAR 12<br>
+                            <button onclick="addToCart('Fresh Milk 2L', 12)">Add to Cart ></button>
+                        </td>
+                        <td align="center">
+                            <img src="C:\Users\mo0d2\OneDrive\Project web Store\عصير برتقال (2).jpg" width="150"><br>
+                            <b>Orange Juice 1L</b><br>
+                            SAR 9<br>
+                            <button onclick="addToCart('Orange Juice 1L', 9)">Add to Cart ></button>
+                        </td>
+                    </tr>
+                </table>
+
+                <center>
+                    <br>
+                    <button>1</button> <button>2</button> <button>3</button> ... <button>8</button> <button>Next ></button>
+                </center>
+            </td>
+        </tr>
+    </table>
+
+    <hr>
+    <footer bgcolor="#003399" style="color: white; padding: 40px;">
+        <table width="100%">
+            <tr>
+                <td><h3>Almarai</h3><p>Nourishing lives every day.</p></td>
+                <td><b>Shop</b><br>All Products<br>Yogurt<br>Milk</td>
+                <td><b>Newsletter</b><br><input type="email" placeholder="Enter email"> <button>➔</button></td>
+            </tr>
+        </table>
+    </footer>
+    <script>
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            cart.push({ name: name, price: price, qty: 1 });
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            document.getElementById('cart-count').innerText = cart.length;
+            alert("تمت إضافة " + name + " إلى السلة!");
+        }
+
+        window.onload = function() {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+    </script>
+
+</body>
+</html>

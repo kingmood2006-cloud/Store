@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سلة المشتريات - المراعي</title>
+</head>
+<body>
+
+    <table width="100%" cellpadding="10">
+        <tr>
+            <td width="15%"><img src="logo.png" alt="Logo" width="100"></td>
+            <td align="center">
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\index.html">Home</a> 
+                <a href="#">Categories</a> 
+                <a href="C:\Users\mo0d2\OneDrive\Project web Store\Shop.html">Shop</a> 
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+            </td>
+            <td width="15%" align="left">
+                🔍  👤  🛒 <b id="header-cart-count">0</b>
+            </td>
+        </tr>
+    </table>
+    <hr>
+
+    <table width="90%" align="center">
+        <tr>
+            <td>
+                <p><small>Home / Cart</small></p>
+                <h1>Your Cart</h1>
+                <p>Review your selected items.</p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table width="95%" align="center" border="0" cellpadding="10">
+        <tr>
+            <td width="65%" valign="top">
+                <div id="cart-items-container">
+                    <table width="100%" border="1" cellpadding="15" cellspacing="0" style="border-collapse: collapse; border-color: #eee;">
+                        <thead>
+                            <tr bgcolor="#f9f9f9">
+                                <th>المنتج</th>
+                                <th>التفاصيل</th>
+                                <th>السعر</th>
+                                <th>الكمية</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+                            </tbody>
+                    </table>
+                </div>
+                <br>
+                <button onclick="clearCart()" style="color: red;">تفريغ السلة بالكامل</button>
+            </td>
+
+            <td width="35%" valign="top">
+                <table width="100%" border="1" cellpadding="20" cellspacing="0" style="border-collapse: collapse; border-color: #ddd; border-radius: 10px;">
+                    <tr>
+                        <td>
+                            <h3>Order Summary</h3>
+                            <table width="100%" cellpadding="5">
+                                <tr>
+                                    <td>Subtotal</td>
+                                    <td align="left">SAR <span id="subtotal">0.00</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Shipping</td>
+                                    <td align="left">SAR 0.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Discount</td>
+                                    <td align="left" style="color: red;">- SAR 0.00</td>
+                                </tr>
+                                <tr><td colspan="2"><hr></td></tr>
+                                <tr>
+                                    <td><b>Total</b></td>
+                                    <td align="left"><b>SAR <span id="total">0.00</span></b></td>
+                                </tr>
+                            </table>
+                            <br>
+                            <button style="width: 100%; padding: 15px; background-color: black; color: white; border: none; cursor: pointer;">Proceed to Checkout</button>
+                            <br><br>
+                            <center><a href="shop.html"><small>Continue Shopping</small></a></center>
+                        </td>
+                    </tr>
+                </table>
+                <br>
+                <p><small>🚚 Free shipping on orders over SAR 50</small></p>
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+    <table width="100%" bgcolor="#003399" cellpadding="20" style="color: white;">
+        <tr>
+            <td align="center">© 2024 Almarai. All rights reserved.</td>
+        </tr>
+    </table>
+
+    <script>
+        window.onload = function() {
+            displayCart();
+        };
+
+        function displayCart() {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            let tableBody = document.getElementById('cart-table-body');
+            let subtotal = 0;
+
+            tableBody.innerHTML = "";
+
+            if (cart.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='5' align='center'>السلة فارغة حالياً</td></tr>";
+            } else {
+                cart.forEach((item, index) => {
+                    subtotal += (item.price * item.qty);
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td align="center"><img src="product_placeholder.png" width="50"></td>
+                            <td><b>${item.name}</b></td>
+                            <td align="center">SAR ${item.price}</td>
+                            <td align="center">${item.qty}</td>
+                            <td align="center"><button onclick="removeItem(${index})" style="cursor:pointer;">❌</button></td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('subtotal').innerText = subtotal.toFixed(2);
+            document.getElementById('total').innerText = subtotal.toFixed(2);
+            document.getElementById('header-cart-count').innerText = cart.length;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            cart.splice(index, 1); 
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            displayCart(); 
+        }
+
+        function clearCart() {
+            localStorage.removeItem('myCart');
+            displayCart();
+        }
+    </script>
+
+</body>
+</html>
